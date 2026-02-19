@@ -1,0 +1,224 @@
+[
+    {
+        "id": "pmksy",
+        "name": "Pradhan Mantri Krishi Sinchayee Yojana",
+        "shortName": "PMKSY",
+        "nameHindi": "प्रधान मंत्री कृषि सिंचाई योजना",
+        "category": "irrigation",
+        "subsidy": "55% for small/marginal farmers, 45% for others",
+        "subsidyHindi": "छोटे किसानों के लिए 55% सब्सिडी",
+        "description": "Ensures access to some means of protective irrigation to all agricultural farms to produce 'more crop per drop'.",
+        "descriptionHindi": "हर खेत को पानी और प्रति बूँद अधिक फसल का लक्ष्य।",
+        "eligibility": [
+            "All farmers",
+            "Land holding farmers",
+            "SHG members with leased land"
+        ],
+        "eligibilityHindi": [
+            "सभी किसान",
+            "भूमि धारक किसान",
+            "पट्टे पर भूमि वाले स्वयं सहायता समूह"
+        ],
+        "documents": [
+            "Aadhaar Card",
+            "Land Records (Khasra/Khatauni)",
+            "Bank Account Details",
+            "Caste Certificate (if applicable)"
+        ],
+        "documentsHindi": [
+            "आधार कार्ड",
+            "भूमि रिकॉर्ड (खसरा/खतौनी)",
+            "बैंक खाता विवरण",
+            "जाति प्रमाण पत्र"
+        ],
+        "applyLink": "https://pmksy.gov.in/",
+        "amount": "Up to ₹50,000 per hectare for drip irrigation",
+        "amountHindi": "ड्रिप सिंचाई के लिए प्रति हेक्टेयर ₹50,000 तक",
+        "deadline": "Year-round",
+        "states": [
+            "all"
+        ],
+        "crops": [
+            "all"
+        ],
+        "helpline": "1800-180-1551"
+    },
+    {
+        "id": "pmkisan",
+        "name": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+        "shortName": "PM-KISAN",
+        "nameHindi": "पीएम-किसान सम्मान निधि",
+        "category": "income_support",
+        "subsidy": "₹6,000 per year (₹2,000 per installment)",
+        "subsidyHindi": "प्रति वर्ष ₹6,000 (तीन किश्तों में)",
+        "description": "Direct income support of ₹6000 per year to all landholding farmer families.",
+        "descriptionHindi": "सभी किसान परिवारों को प्रति वर्ष ₹6000 की प्रत्यक्ष आय सहायता।",
+        "eligibility": [
+            "Small and marginal farmers",
+            "Land up to 2 hectares",
+            "Indian citizen"
+        ],
+        "eligibilityHindi": [
+            "छोटे और सीमांत किसान",
+            "2 हेक्टेयर तक भूमि",
+            "भारतीय नागरिक"
+        ],
+        "documents": [
+            "Aadhaar Card",
+            "Land ownership documents",
+            "Bank account linked to Aadhaar"
+        ],
+        "documentsHindi": [
+            "आधार कार्ड",
+            "भूमि स्वामित्व दस्तावेज",
+            "आधार से लिंक बैंक खाता"
+        ],
+        "applyLink": "https://pmkisan.gov.in/",
+        "amount": "₹6,000 per year",
+        "amountHindi": "प्रति वर्ष ₹6,000",
+        "deadline": "Year-round",
+        "states": [
+            "all"
+        ],
+        "crops": [
+            "all"
+        ],
+        "helpline": "155261"
+    },
+    {
+        "id": "atal-bhujal",
+        "name": "Atal Bhujal Yojana",
+        "shortName": "Atal Bhujal",
+        "nameHindi": "अटल भूजल योजना",
+        "category": "groundwater",
+        "subsidy": "Community-based groundwater management grants",
+        "subsidyHindi": "भूजल प्रबंधन के लिए सामुदायिक अनुदान",
+        "description": "Sustainable groundwater management in water-stressed areas through community participation.",
+        "descriptionHindi": "समुदायिक भागीदारी के माध्यम से जल-तनावग्रस्त क्षेत्रों में टिकाऊ भूजल प्रबंधन।",
+        "eligibility": [
+            "Farmers in identified water-stressed blocks",
+            "Gram Panchayats",
+            "Water User Associations"
+        ],
+        "eligibilityHindi": [
+            "चिन्हित जल-तनावग्रस्त क्षेत्रों के किसान",
+            "ग्राम पंचायत",
+            "जल उपयोगकर्ता संघ"
+        ],
+        "documents": [
+            "Aadhaar Card",
+            "Land Records",
+            "Village registration"
+        ],
+        "documentsHindi": [
+            "आधार कार्ड",
+            "भूमि रिकॉर्ड",
+            "ग्राम पंजीकरण"
+        ],
+        "applyLink": "https://atalbhujal.gov.in/",
+        "amount": "Up to ₹10,000 crore national outlay",
+        "amountHindi": "राष्ट्रीय आवंटन ₹10,000 करोड़ तक",
+        "deadline": "Year-round",
+        "states": [
+            "Gujarat",
+            "Haryana",
+            "Karnataka",
+            "Madhya Pradesh",
+            "Maharashtra",
+            "Rajasthan",
+            "Uttar Pradesh"
+        ],
+        "crops": [
+            "all"
+        ],
+        "helpline": "1800-11-0001"
+    },
+    {
+        "id": "pm-kusum",
+        "name": "PM Kusum Yojana",
+        "shortName": "PM Kusum",
+        "nameHindi": "पीएम कुसुम योजना",
+        "category": "solar_energy",
+        "subsidy": "60% subsidy on solar pump installation",
+        "subsidyHindi": "सोलर पंप स्थापना पर 60% सब्सिडी",
+        "description": "Solar pumps and grid-connected solar power plants for farmers to boost income and ensure energy security.",
+        "descriptionHindi": "किसानों के लिए सोलर पंप और ग्रिड-कनेक्टेड सोलर ऊर्जा संयंत्र।",
+        "eligibility": [
+            "Individual farmers",
+            "Farmers' cooperatives",
+            "Panchayats",
+            "Water User Associations"
+        ],
+        "eligibilityHindi": [
+            "व्यक्तिगत किसान",
+            "किसान सहकारिता",
+            "पंचायत",
+            "जल उपयोगकर्ता संघ"
+        ],
+        "documents": [
+            "Aadhaar Card",
+            "Land Records",
+            "Bank Account",
+            "Mobile Number"
+        ],
+        "documentsHindi": [
+            "आधार कार्ड",
+            "भूमि रिकॉर्ड",
+            "बैंक खाता",
+            "मोबाइल नंबर"
+        ],
+        "applyLink": "https://mnre.gov.in/solar/schemes",
+        "amount": "60% subsidy (30% central + 30% state)",
+        "amountHindi": "60% सब्सिडी (30% केंद्र + 30% राज्य)",
+        "deadline": "Year-round",
+        "states": [
+            "all"
+        ],
+        "crops": [
+            "all"
+        ],
+        "helpline": "1800-180-3333"
+    },
+    {
+        "id": "mgnrega",
+        "name": "MGNREGA - Mahatma Gandhi National Rural Employment Guarantee Act",
+        "shortName": "MGNREGA",
+        "nameHindi": "मनरेगा",
+        "category": "employment",
+        "subsidy": "Minimum wage guaranteed for 100 days/year",
+        "subsidyHindi": "100 दिन प्रतिदिन न्यूनतम मजदूरी की गारंटी",
+        "description": "Guarantees 100 days of wage employment per year to rural households. Can be used for farm pond, well construction, irrigation channel.",
+        "descriptionHindi": "ग्रामीण परिवारों को प्रतिवर्ष 100 दिन मजदूरी रोजगार की गारंटी। खेत तालाब, कुआँ, सिंचाई नाली के लिए उपयोग।",
+        "eligibility": [
+            "Rural households",
+            "Anyone above 18 years",
+            "Willing to do unskilled manual work"
+        ],
+        "eligibilityHindi": [
+            "ग्रामीण परिवार",
+            "18 वर्ष से अधिक आयु",
+            "अकुशल श्रम के लिए इच्छुक"
+        ],
+        "documents": [
+            "Aadhaar Card",
+            "Job Card (from Gram Panchayat)",
+            "Bank Account"
+        ],
+        "documentsHindi": [
+            "आधार कार्ड",
+            "जॉब कार्ड (ग्राम पंचायत से)",
+            "बैंक खाता"
+        ],
+        "applyLink": "https://nrega.nic.in/",
+        "amount": "₹213-₹333 per day (state-wise)",
+        "amountHindi": "प्रतिदिन ₹213-₹333 (राज्यानुसार)",
+        "deadline": "Year-round",
+        "states": [
+            "all"
+        ],
+        "crops": [
+            "all"
+        ],
+        "helpline": "1800-111-555"
+    }
+]

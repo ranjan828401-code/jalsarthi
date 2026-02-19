@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JalSarthi+ | स्मार्ट सिंचाई सलाहकार</title>
+  <meta name="description" content="JalSarthi+ – Smart Irrigation & Scheme Advisor for Indian Farmers. Voice-enabled Hindi chatbot, weather forecast, government schemes, and water savings calculator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ─── ONBOARDING MODAL ─── -->
+<div id="onboarding-modal" class="modal-overlay">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="logo-mark">💧</div>
+      <h1>JalSarthi+</h1>
+      <p class="modal-subtitle">स्मार्ट सिंचाई एवं योजना सलाहकार<br><span class="en-text">Smart Irrigation & Scheme Advisor</span></p>
+    </div>
+    <form id="profile-form" class="profile-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>👤 किसान का नाम <span class="en-label">Farmer Name</span></label>
+          <input type="text" id="f-name" placeholder="अपना नाम लिखें" required />
+        </div>
+        <div class="form-group">
+          <label>📍 राज्य <span class="en-label">State</span></label>
+          <select id="f-state">
+            <option value="Uttar Pradesh">उत्तर प्रदेश</option>
+            <option value="Madhya Pradesh">मध्य प्रदेश</option>
+            <option value="Maharashtra">महाराष्ट्र</option>
+            <option value="Rajasthan">राजस्थान</option>
+            <option value="Punjab">पंजाब</option>
+            <option value="Haryana">हरियाणा</option>
+            <option value="Bihar">बिहार</option>
+            <option value="Gujarat">गुजरात</option>
+            <option value="Karnataka">कर्नाटक</option>
+            <option value="Telangana">तेलंगाना</option>
+            <option value="Tamil Nadu">तमिल नाडु</option>
+            <option value="Andhra Pradesh">आंध्र प्रदेश</option>
+            <option value="West Bengal">पश्चिम बंगाल</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🏘️ जिला <span class="en-label">District</span></label>
+          <input type="text" id="f-district" placeholder="जिले का नाम" />
+        </div>
+        <div class="form-group">
+          <label>📐 भूमि क्षेत्र (एकड़) <span class="en-label">Land Size (Acres)</span></label>
+          <input type="number" id="f-land" min="0.1" step="0.5" value="2" />
+        </div>
+        <div class="form-group">
+          <label>🌾 फसल <span class="en-label">Crop</span></label>
+          <select id="f-crop">
+            <option value="wheat">गेहूं (Wheat)</option>
+            <option value="rice">धान (Rice)</option>
+            <option value="cotton">कपास (Cotton)</option>
+            <option value="sugarcane">गन्ना (Sugarcane)</option>
+            <option value="maize">मक्का (Maize)</option>
+            <option value="tomato">टमाटर (Tomato)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🪨 मिट्टी का प्रकार <span class="en-label">Soil Type</span></label>
+          <select id="f-soil">
+            <option value="loamy">दोमट (Loamy)</option>
+            <option value="sandy">बलुई (Sandy)</option>
+            <option value="clay">चिकनी मिट्टी (Clay)</option>
+            <option value="black">काली मिट्टी (Black)</option>
+            <option value="red">लाल मिट्टी (Red)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>💦 सिंचाई विधि <span class="en-label">Irrigation Method</span></label>
+          <select id="f-method">
+            <option value="flood">बाढ़ सिंचाई (Flood)</option>
+            <option value="drip">ड्रिप (Drip)</option>
+            <option value="sprinkler">स्प्रिंकलर (Sprinkler)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🌐 भाषा <span class="en-label">Language</span></label>
+          <select id="f-lang">
+            <option value="hi">हिंदी</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary btn-full">
+        🚜 शुरू करें — Let's Go!
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ─── MAIN APP ─── -->
+<div id="app" class="app-container hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-drop">💧</span>
+      <div>
+        <span class="logo-name">JalSarthi+</span>
+        <span class="logo-tagline">जल है तो कल है</span>
+      </div>
+    </div>
+
+    <div class="farmer-mini" id="sidebar-farmer">
+      <div class="farmer-avatar">🧑‍🌾</div>
+      <div>
+        <span class="farmer-name-mini" id="mini-name">किसान</span>
+        <span class="farmer-detail-mini" id="mini-detail">2 एकड़ • गेहूं</span>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">📊</span><span class="nav-label">डैशबोर्ड</span>
+      </a>
+      <a href="#" class="nav-item" data-section="weather">
+        <span class="nav-icon">🌦</span><span class="nav-label">मौसम</span>
+      </a>
+      <a href="#" class="nav-item" data-section="irrigation">
+        <span class="nav-icon">🌾</span><span class="nav-label">सिंचाई सलाह</span>
+      </a>
+      <a href="#" class="nav-item" data-section="water-sim">
+        <span class="nav-icon">💧</span><span class="nav-label">पानी कैलकुलेटर</span>
+      </a>
+      <a href="#" class="nav-item" data-section="schemes">
+        <span class="nav-icon">🏛</span><span class="nav-label">सरकारी योजनाएँ</span>
+      </a>
+      <a href="#" class="nav-item" data-section="chatbot">
+        <span class="nav-icon">🤖</span><span class="nav-label">सहायक</span>
+      </a>
+      <a href="#" class="nav-item" data-section="alerts">
+        <span class="nav-icon">🔔</span><span class="nav-label">अलर्ट</span>
+      </a>
+    </nav>
+
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="hi">हिंदी</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </aside>
+
+  <!-- MOBILE HEADER -->
+  <header class="mobile-header">
+    <button class="hamburger" id="hamburger">☰</button>
+    <span class="mobile-title">💧 JalSarthi+</span>
+    <div class="lang-toggle-mobile">
+      <button class="lang-btn-sm active" data-lang="hi">हि</button>
+      <button class="lang-btn-sm" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ─── DASHBOARD ─── -->
+    <section id="section-dashboard" class="section active">
+      <div class="section-header">
+        <h2>नमस्ते, <span id="dash-name">किसान जी</span> 🙏</h2>
+        <p class="section-sub">आपके खेत का आज का सारांश</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card water-card">
+          <div class="stat-icon">💧</div>
+          <div class="stat-value" id="dash-water-used">—</div>
+          <div class="stat-label">इस माह पानी उपयोग<br><span>Water Used (Liters)</span></div>
+        </div>
+        <div class="stat-card saving-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="dash-water-saved">—</div>
+          <div class="stat-label">पानी बचत<br><span>Water Saved (Liters)</span></div>
+        </div>
+        <div class="stat-card scheme-card">
+          <div class="stat-icon">🏛</div>
+          <div class="stat-value" id="dash-schemes">5</div>
+          <div class="stat-label">योग्य योजनाएँ<br><span>Eligible Schemes</span></div>
+        </div>
+        <div class="stat-card score-card">
+          <div class="stat-icon">🌿</div>
+          <div class="stat-value" id="dash-score">—</div>
+          <div class="stat-label">जल दक्षता स्कोर<br><span>Efficiency Score</span></div>
+        </div>
+      </div>
+
+      <!-- Quick weather widget -->
+      <div class="dash-widgets">
+        <div class="widget-card weather-widget" id="dash-weather-widget">
+          <div class="widget-loading">🌤 मौसम लोड हो रहा है...</div>
+        </div>
+        <div class="widget-card alert-widget">
+          <h3>⚡ त्वरित सलाह</h3>
+          <div class="quick-tips">
+            <div class="tip-item">🌅 सुबह 5-7 बजे सिंचाई करें — वाष्पीकरण कम होगा</div>
+            <div class="tip-item">💧 ड्रिप सिंचाई से 40% पानी बचाएं</div>
+            <div class="tip-item">🏛 PM-KISAN के लिए pmkisan.gov.in पर आवेदन करें</div>
+            <div class="tip-item">☀️ सोलर पंप पर 60% सब्सिडी उपलब्ध</div>
+          </div>
+        </div>
+        <div class="widget-card crop-widget">
+          <h3>🌾 आपकी फसल की स्थिति</h3>
+          <div id="crop-status-widget">
+            <div class="crop-progress">
+              <div class="crop-stage-label" id="crop-stage-text">वानस्पतिक वृद्धि के चरण में</div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" id="crop-progress-bar" style="width:45%"></div>
+              </div>
+              <div class="crop-info-row">
+                <span id="crop-water-need">पानी की आवश्यकता लोड हो रही है...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sustainability score -->
+      <div class="sustainability-card">
+        <h3>🌍 सतत कृषि स्कोर</h3>
+        <div class="sustain-grid">
+          <div class="sustain-item">
+            <div class="sustain-circle" data-score="82">
+              <svg viewBox="0 0 36 36"><path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#1a1a2e" stroke-width="3"/><path class="circle-fill water-fill" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3" stroke-dasharray="82, 100"/></svg>
+              <span>82%</span>
+            </div>
+            <p>जल दक्षता<br>Water Efficiency</p>
+          </div>
+          <div class="sustain-item">
+            <div class="sustain-circle" data-score="68">
+              <svg viewBox="0 0 36 36"><path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#1a1a2e" stroke-width="3"/><path class="circle-fill energy-fill" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3" stroke-dasharray="68, 100"/></svg>
+              <span>68%</span>
+            </div>
+            <p>ऊर्जा दक्षता<br>Energy Efficiency</p>
+          </div>
+          <div class="sustain-item">
+            <div class="sustain-circle" data-score="91">
+              <svg viewBox="0 0 36 36"><path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#1a1a2e" stroke-width="3"/><path class="circle-fill scheme-fill" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3" stroke-dasharray="91, 100"/></svg>
+              <span>91%</span>
+            </div>
+            <p>योजना लाभ<br>Scheme Benefits</p>
+          </div>
+          <div class="sustain-item">
+            <div class="sustain-circle" data-score="75">
+              <svg viewBox="0 0 36 36"><path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#1a1a2e" stroke-width="3"/><path class="circle-fill green-fill" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke-width="3" stroke-dasharray="75, 100"/></svg>
+              <span>75%</span>
+            </div>
+            <p>कुल स्कोर<br>Overall Score</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── WEATHER ─── -->
+    <section id="section-weather" class="section">
+      <div class="section-header">
+        <h2>🌦 मौसम पूर्वानुमान</h2>
+        <p class="section-sub">Weather Forecast</p>
+      </div>
+      <div class="weather-search-bar">
+        <input type="text" id="weather-city" placeholder="शहर का नाम / City name" value="Lucknow" />
+        <button class="btn-primary" id="weather-search-btn">खोजें / Search</button>
+      </div>
+
+      <div id="weather-content" class="weather-main">
+        <div class="weather-loading">
+          <div class="spinner"></div>
+          <p>मौसम जानकारी लोड हो रही है...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── IRRIGATION ─── -->
+    <section id="section-irrigation" class="section">
+      <div class="section-header">
+        <h2>🌾 स्मार्ट सिंचाई सलाह</h2>
+        <p class="section-sub">Smart Irrigation Advisory Engine</p>
+      </div>
+      <div class="irr-form card-glass">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>🌾 फसल (Crop)</label>
+            <select id="irr-crop">
+              <option value="wheat">गेहूं (Wheat)</option>
+              <option value="rice">धान (Rice)</option>
+              <option value="cotton">कपास (Cotton)</option>
+              <option value="sugarcane">गन्ना (Sugarcane)</option>
+              <option value="maize">मक्का (Maize)</option>
+              <option value="tomato">टमाटर (Tomato)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>🪨 मिट्टी (Soil Type)</label>
+            <select id="irr-soil">
+              <option value="loamy">दोमट (Loamy)</option>
+              <option value="sandy">बलुई (Sandy)</option>
+              <option value="clay">चिकनी (Clay)</option>
+              <option value="black">काली (Black)</option>
+              <option value="red">लाल (Red)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>🌱 वृद्धि अवस्था (Growth Stage)</label>
+            <select id="irr-stage">
+              <option value="sowing">बुवाई (Sowing)</option>
+              <option value="tillering">कल्ले निकलना (Tillering)</option>
+              <option value="vegetative">वानस्पतिक (Vegetative)</option>
+              <option value="flowering">फूल आना (Flowering)</option>
+              <option value="maturity">पकना (Maturity)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>📐 भूमि (Land - Acres)</label>
+            <input type="number" id="irr-land" value="2" min="0.5" step="0.5" />
+          </div>
+        </div>
+        <button class="btn-primary" id="irr-submit-btn">🌿 सिंचाई सलाह लें</button>
+      </div>
+      <div id="irr-result" class="irr-result hidden"></div>
+    </section>
+
+    <!-- ─── WATER SIMULATOR ─── -->
+    <section id="section-water-sim" class="section">
+      <div class="section-header">
+        <h2>💧 पानी उपयोग कैलकुलेटर</h2>
+        <p class="section-sub">Water Usage Simulator & Savings Calculator</p>
+      </div>
+      <div class="sim-form card-glass">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>⏱ सिंचाई समय (घंटे)<br>Duration (hours)</label>
+            <input type="number" id="sim-duration" value="3" min="0.5" step="0.5" />
+          </div>
+          <div class="form-group">
+            <label>⚙️ पंप प्रकार<br>Pump Type</label>
+            <select id="sim-pump">
+              <option value="0.5hp">0.5 HP</option>
+              <option value="1hp" selected>1 HP</option>
+              <option value="2hp">2 HP</option>
+              <option value="3hp">3 HP</option>
+              <option value="5hp">5 HP</option>
+              <option value="7.5hp">7.5 HP</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>💦 सिंचाई विधि<br>Method</label>
+            <select id="sim-method">
+              <option value="flood">बाढ़ (Flood)</option>
+              <option value="sprinkler">स्प्रिंकलर (Sprinkler)</option>
+              <option value="drip">ड्रिप (Drip)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>📐 भूमि (एकड़)<br>Land (Acres)</label>
+            <input type="number" id="sim-land" value="2" min="0.5" step="0.5" />
+          </div>
+        </div>
+        <button class="btn-primary" id="sim-submit-btn">💧 गणना करें / Calculate</button>
+      </div>
+      <div id="sim-result" class="sim-result hidden"></div>
+    </section>
+
+    <!-- ─── SCHEMES ─── -->
+    <section id="section-schemes" class="section">
+      <div class="section-header">
+        <h2>🏛 सरकारी योजनाएँ</h2>
+        <p class="section-sub">Government Scheme Recommender</p>
+      </div>
+      <div class="schemes-filter card-glass">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>📍 राज्य (State)</label>
+            <select id="sch-state">
+              <option value="">सभी राज्य (All States)</option>
+              <option value="Uttar Pradesh">उत्तर प्रदेश</option>
+              <option value="Gujarat">गुजरात</option>
+              <option value="Rajasthan">राजस्थान</option>
+              <option value="Maharashtra">महाराष्ट्र</option>
+              <option value="Haryana">हरियाणा</option>
+              <option value="Karnataka">कर्नाटक</option>
+              <option value="Madhya Pradesh">मध्य प्रदेश</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>📦 श्रेणी (Category)</label>
+            <select id="sch-category">
+              <option value="">सभी (All)</option>
+              <option value="irrigation">सिंचाई (Irrigation)</option>
+              <option value="income_support">आय सहायता (Income Support)</option>
+              <option value="solar_energy">सोलर ऊर्जा (Solar)</option>
+              <option value="groundwater">भूजल (Groundwater)</option>
+              <option value="employment">रोजगार (Employment)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" id="sch-filter-btn">🔍 खोजें / Find Schemes</button>
+      </div>
+      <div id="schemes-list" class="schemes-list"></div>
+    </section>
+
+    <!-- ─── CHATBOT ─── -->
+    <section id="section-chatbot" class="section">
+      <div class="section-header">
+        <h2>🤖 जलसारथी सहायक</h2>
+        <p class="section-sub">Hindi Voice Chatbot — अपना सवाल पूछें</p>
+      </div>
+      <div class="chatbot-container">
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-msg bot">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-bubble">
+              नमस्ते! मैं जलसारथी हूँ। आप मुझसे सिंचाई, मौसम, या सरकारी योजनाओं के बारे में पूछ सकते हैं। 🙏<br><br>
+              <em>Hello! I'm JalSarthi. Ask me about irrigation, weather, or government schemes.</em>
+            </div>
+          </div>
+          <div class="chat-suggestions">
+            <button class="suggest-btn" onclick="sendSuggestion('गेहूं में कितनी सिंचाई करनी चाहिए?')">गेहूं में कितनी सिंचाई?</button>
+            <button class="suggest-btn" onclick="sendSuggestion('PM-KISAN योजना क्या है?')">PM-KISAN क्या है?</button>
+            <button class="suggest-btn" onclick="sendSuggestion('ड्रिप सिंचाई के फायदे बताओ')">ड्रिप के फायदे</button>
+            <button class="suggest-btn" onclick="sendSuggestion('सोलर पंप पर सब्सिडी')">सोलर पंप सब्सिडी</button>
+          </div>
+        </div>
+        <div class="chat-input-bar">
+          <button class="voice-input-btn" id="voice-input-btn" title="बोलकर पूछें">🎤</button>
+          <input type="text" id="chat-input" placeholder="यहाँ लिखें या 🎤 दबाएं..." />
+          <button class="send-btn" id="chat-send-btn">➤</button>
+        </div>
+        <div class="voice-status" id="voice-status" style="display:none">
+          <div class="pulse-dot"></div>
+          <span>सुन रहा हूँ... (Listening...)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ALERTS ─── -->
+    <section id="section-alerts" class="section">
+      <div class="section-header">
+        <h2>🔔 स्मार्ट अलर्ट</h2>
+        <p class="section-sub">Smart Alerts & Notifications</p>
+      </div>
+      <div class="alerts-list">
+        <div class="alert-card alert-warning">
+          <div class="alert-icon">⛈</div>
+          <div class="alert-body">
+            <div class="alert-title">भारी वर्षा चेतावनी</div>
+            <div class="alert-desc">अगले 48 घंटों में भारी बारिश की संभावना। सिंचाई रोकें और खेत में जल निकासी का इंतजाम करें।</div>
+            <div class="alert-time">आज • 6:00 AM</div>
+          </div>
+        </div>
+        <div class="alert-card alert-info">
+          <div class="alert-icon">🌊</div>
+          <div class="alert-body">
+            <div class="alert-title">नहर जल छोड़ा जाएगा</div>
+            <div class="alert-desc">आपके जिले में कल दोपहर 2 बजे नहर का पानी छोड़ा जाएगा। अपना खेत तैयार रखें।</div>
+            <div class="alert-time">कल • 2:00 PM</div>
+          </div>
+        </div>
+        <div class="alert-card alert-success">
+          <div class="alert-icon">🏛</div>
+          <div class="alert-body">
+            <div class="alert-title">PM-KISAN किश्त आने वाली है</div>
+            <div class="alert-desc">अगली PM-KISAN किश्त (₹2,000) अगले 15 दिनों में आपके खाते में आएगी।</div>
+            <div class="alert-time">15 दिन में</div>
+          </div>
+        </div>
+        <div class="alert-card alert-danger">
+          <div class="alert-icon">🌡</div>
+          <div class="alert-body">
+            <div class="alert-title">लू की चेतावनी</div>
+            <div class="alert-desc">अगले 3 दिनों में तापमान 42°C से अधिक जाने की संभावना। फसलों को अतिरिक्त पानी दें।</div>
+            <div class="alert-time">अगले 3 दिन</div>
+          </div>
+        </div>
+        <div class="alert-card alert-info">
+          <div class="alert-icon">📅</div>
+          <div class="alert-body">
+            <div class="alert-title">PMKSY आवेदन की अंतिम तिथि</div>
+            <div class="alert-desc">प्रधान मंत्री कृषि सिंचाई योजना के लिए आवेदन की अंतिम तिथि 31 मार्च है। अभी आवेदन करें।</div>
+            <div class="alert-time">31 मार्च तक</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Mobile overlay for sidebar -->
+<div class="sidebar-overlay hidden" id="sidebar-overlay"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
